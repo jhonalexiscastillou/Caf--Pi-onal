@@ -3,72 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Café Piñonal | Especialidad & Diseño</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <title>Café Piñonal | Cosechado en la Montaña</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <style>
-        :root { --cl-bg: #F8F9FA; --cl-txt: #1A1A1A; --cl-acc: #D4AF37; --cl-w: #FFFFFF; }
-        body { font-family: 'Poppins', sans-serif; background: var(--cl-bg); color: var(--cl-txt); margin: 0; overflow-x: hidden; }
+        :root { 
+            --cl-bg: #F4EEDC;         /* Tono kraft claro de la bolsa */
+            --cl-txt: #262220;        /* Café espresso oscuro */
+            --cl-green: #1B5E3B;      /* Verde distintivo del logo */
+            --cl-green-dark: #0D3B22; /* Verde bosque profundo */
+            --cl-red: #A4243B;        /* Rojo de las flores de la bolsa */
+            --cl-gold: #D4AF37;       /* Dorado elegante tipo insignia */
+            --cl-gold-light: #FDF8E2; /* Fondo sutil dorado */
+            --cl-w: #FFFFFF; 
+            --cl-subtle: #5C5248;     /* Gris café equilibrado */
+        }
+        
+        body { font-family: 'Poppins', sans-serif; background: var(--cl-bg); color: var(--cl-txt); margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
         h1, h2, h3, .playfair { font-family: 'Playfair Display', serif; }
         
-        /* HEADER ESTILO "BLUE SKY" */
-        header { background: var(--cl-w); padding: 25px 0; border-bottom: 1px solid #EEE; position: sticky; top: 0; z-index: 1000; transition: 0.3s; }
-        nav ul { list-style: none; display: flex; justify-content: center; gap: 35px; margin: 15px 0 0; padding: 0; }
-        nav a { text-decoration: none; color: var(--cl-txt); font-weight: 400; font-size: 0.85em; letter-spacing: 1.5px; text-transform: uppercase; }
-        nav a:hover { color: var(--cl-acc); }
-        #cart-icon { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2em; }
+        /* BARRA SUPERIOR INSPIRADA EN LA BOLSA */
+        .top-ticker { background: var(--cl-green-dark); color: #E8DCC4; font-size: 0.75em; letter-spacing: 2px; text-transform: uppercase; text-align: center; padding: 10px 0; font-weight: 500; border-bottom: 3px dashed #7EA18F; }
 
-        /* BIENVENIDA */
-        #welcome-screen { position: fixed; inset: 0; background: #FFF; z-index: 3000; display: flex; align-items: center; justify-content: center; transition: 0.8s; }
-        .welcome-content { text-align: center; }
-        .welcome-content h1 { font-size: 4em; margin: 0; letter-spacing: -2px; }
+        /* HEADER FLUIDO Y ELEGANTE */
+        header { background: rgba(244, 238, 220, 0.95); backdrop-filter: blur(12px); padding: 18px 0; border-bottom: 2px solid var(--cl-green); position: sticky; top: 0; z-index: 1000; transition: 0.3s; box-shadow: 0 4px 20px rgba(27,94,59,0.06); }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 35px; margin: 10px 0 0; padding: 0; }
+        nav a { text-decoration: none; color: var(--cl-txt); font-weight: 500; font-size: 0.8em; letter-spacing: 2px; text-transform: uppercase; position: relative; transition: color 0.3s; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: var(--cl-green); transition: width 0.3s ease; }
+        nav a:hover { color: var(--cl-green); }
+        nav a:hover::after { width: 100%; }
+        
+        #cart-container { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; cursor: pointer; background: #E8F2EC; padding: 8px 18px; border-radius: 30px; transition: 0.3s; box-shadow: 0 4px 15px rgba(27,94,59,0.15); border: 1px solid var(--cl-green); }
+        #cart-container:hover { transform: translateY(-50%) scale(1.08); background: #d4e8de; }
+        #cart-icon { font-size: 1.1em; }
+        #cart-count { font-weight: 600; font-size: 0.9em; color: var(--cl-green-dark); }
 
-        /* SECCIONES */
-        .container { max-width: 1100px; margin: 80px auto; padding: 0 20px; }
-        .sec { animation: fadeInUp 0.8s ease; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        /* BIENVENIDA CON LA ESENCIA DE LA MONTAÑA */
+        #welcome-screen { position: fixed; inset: 0; background: radial-gradient(circle, #0F2A1C 0%, #06110A 100%); z-index: 3000; display: flex; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s ease; color: #FFF; }
+        .welcome-content { text-align: center; padding: 0 20px; animation: scaleUp 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .welcome-content h1 { font-size: 5em; margin: 0 0 10px 0; letter-spacing: -1px; color: #A3D9C9; text-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .welcome-content p { font-size: 1.1em; letter-spacing: 4px; color: #C2C9C5; margin-bottom: 35px; text-transform: uppercase; }
+        
+        @keyframes scaleUp { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
 
-        /* EFECTO 3D "FOODIE MARKETING" */
+        /* SECCIONES Y CONTENEDOR */
+        .container { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+        .sec { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TARJETAS 3D ESTILO KRAFT */
         .card-3d {
-            background: var(--cl-w); border-radius: 20px; padding: 40px; text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
-            cursor: pointer; perspective: 1000px;
+            background: var(--cl-w); border-radius: 24px; padding: 35px; text-align: center;
+            box-shadow: 0 15px 35px rgba(27,94,59,0.06); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s, border-color 0.3s;
+            cursor: pointer; border: 2px solid rgba(27,94,59,0.2); position: relative; overflow: hidden;
+        }
+        .card-3d::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--cl-green), var(--cl-red)); opacity: 0.8; transition: opacity 0.3s;
         }
         .card-3d:hover {
-            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(27,94,59,0.15);
+            border-color: var(--cl-green);
         }
-        .icon-3d { font-size: 4em; margin-bottom: 20px; display: inline-block; filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.1)); }
+        .card-3d:hover::before { opacity: 1; }
 
-        /* NOTAS DE CATA GRID */
-        .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
-        
-        /* TIENDA & BOTONES */
-        .btn { background: var(--cl-txt); color: #FFF; padding: 15px 40px; border: none; border-radius: 50px; cursor: pointer; font-size: 0.8em; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
-        .btn:hover { background: var(--cl-acc); transform: scale(1.05); }
+        /* 🌟 INSIGNIAS DE ORO MINIMALISTAS (NOTAS DE CATA) 🌟 */
+        .gold-badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; margin-top: 20px; }
+        .gold-badge-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--cl-gold-light) 100%);
+            border-radius: 24px; padding: 45px 30px; text-align: center;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.12);
+            border: 2px solid #E6D597;
+            position: relative; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gold-badge-card::after {
+            content: '★'; position: absolute; top: 15px; right: 20px; color: var(--cl-gold); font-size: 1.1em; opacity: 0.8;
+        }
+        .gold-badge-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.25);
+            border-color: var(--cl-gold);
+        }
+        .gold-icon-container {
+            width: 80px; height: 80px; margin: 0 auto 20px auto;
+            background: #FFF; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+            border: 1.5px solid #E6D597; font-size: 2.2em;
+        }
 
-        /* GALERIA */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
-        .gallery-item { border-radius: 15px; overflow: hidden; aspect-ratio: 1; }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-        .gallery-item:hover img { transform: scale(1.1); }
+        /* TIENDA GRID */
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; justify-content: center; }
+        .badge-presentacion { background: #E8F2EC; color: var(--cl-green-dark); font-size: 0.75em; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block; margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid rgba(27,94,59,0.3); }
 
-        footer { padding: 50px; text-align: center; background: #FFF; border-top: 1px solid #EEE; font-size: 0.8em; letter-spacing: 1px; }
+        /* SELLOS DE CONFIANZA */
+        .trust-badges { display: flex; justify-content: center; gap: 20px; margin-top: 50px; flex-wrap: wrap; text-align: center; color: var(--cl-subtle); font-size: 0.85em; }
+        .trust-item { display: flex; align-items: center; gap: 10px; background: #FFF; padding: 12px 24px; border-radius: 50px; box-shadow: 0 5px 20px rgba(27,94,59,0.04); border: 1px solid rgba(27,94,59,0.2); transition: transform 0.3s; }
+        .trust-item:hover { transform: translateY(-3px); }
+        .trust-item i { color: var(--cl-green); font-size: 1.3em; }
+
+        /* TESTIMONIOS */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 50px; }
+        .testimonial-card { background: #FFF; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(27,94,59,0.04); border-left: 5px solid var(--cl-red); transition: transform 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); }
+
+        /* BOTONES CON ESTILO DE LA MARCA */
+        .btn { background: var(--cl-green-dark); color: #FFF; padding: 14px 35px; border: none; border-radius: 50px; cursor: pointer; font-size: 0.75em; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s ease; box-shadow: 0 6px 20px rgba(27,94,59,0.2); font-weight: 600; }
+        .btn:hover { background: var(--cl-red); color: #FFF; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(164,36,59,0.4); }
+
+        /* BOTONES FLOTANTES DE ACCESO DIRECTO */
+        .floating-actions { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 12px; z-index: 2000; align-items: flex-end; }
+        .float-btn { width: 55px; height: 55px; border-radius: 50px; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); transition: transform 0.3s ease; text-decoration: none; color: #FFF; }
+        .float-btn:hover { transform: scale(1.12) rotate(5deg); }
+        .whatsapp-float { background: #25D366; animation: pulseWha 2s infinite; }
+        .instagram-float { background: linear-gradient(45deg, #405DE6, #833AB4, #FD1D1D, #FCAF45); }
+        .facebook-float { background: #1877F2; }
+
+        @keyframes pulseWha { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* GALERÍA VIVA CON ZOOM SUAVE */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item { border-radius: 20px; overflow: hidden; aspect-ratio: 1; box-shadow: 0 12px 30px rgba(27,94,59,0.06); cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); filter: brightness(0.95); }
+        .gallery-item:hover img { transform: scale(1.12); filter: brightness(1); }
+
+        footer { padding: 40px; text-align: center; background: #FFF; border-top: 2px solid var(--cl-green); font-size: 0.75em; letter-spacing: 2px; color: var(--cl-subtle); margin-top: 80px; }
+        .social-footer { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; font-size: 1.4em; }
+        .social-footer a { color: var(--cl-green); transition: color 0.3s; }
+        .social-footer a:hover { color: var(--cl-red); }
     </style>
 </head>
 <body>
 
+<div class="top-ticker">
+    ⛰️ Cosechado en la Montaña • Café de Especialidad • Directo desde Betulia, Antioquia ☕
+</div>
+
+<div class="floating-actions">
+    <a href="https://instagram.com" class="float-btn instagram-float" target="_blank" title="Síguenos en Instagram">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://facebook.com" class="float-btn facebook-float" target="_blank" title="Visítanos en Facebook">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://wa.me/573175813074?text=¡Hola,%20Café%20Piñonal!%20Quiero%20saber%20más%20sobre%20su%20café." class="float-btn whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
 <div id="welcome-screen">
     <div class="welcome-content">
         <h1 class="playfair">Café Piñonal</h1>
-        <p>Sabor de la tierra a tu taza</p>
-        <button class="btn" onclick="hideWelcomeScreen()">Entrar</button>
+        <p>Cosechado en la Montaña</p>
+        <button class="btn" onclick="hideWelcomeScreen()" style="background:var(--cl-green); color:#FFF; font-weight:600; font-size:0.85em; padding:16px 45px;">Explorar Experiencia</button>
     </div>
 </div>
 
 <header id="main-header" style="display:none">
     <div style="text-align:center">
-        <h2 class="playfair" style="margin:0; letter-spacing:4px">PIÑONAL</h2>
+        <h2 class="playfair" style="margin:0; letter-spacing:6px; font-size: 1.6em; color: var(--cl-green-dark);">CAFÉ PIÑONAL</h2>
         <nav>
             <ul>
                 <li><a href="#" onclick="return showSection('history-sec'),!1">Origen</a></li>
@@ -78,70 +171,132 @@
             </ul>
         </nav>
     </div>
-    <div id="cart-icon" onclick="toggleCartModal()">🛒 <span id="cart-count">0</span></div>
+    <div id="cart-container" onclick="toggleCartModal()" title="Ver pedido en WhatsApp">
+        <span id="cart-icon">🛒</span> <span id="cart-count">0</span>
+    </div>
 </header>
 
 <div class="container">
-    <section id="notes-sec" class="sec" style="display:none">
-        <h2 class="playfair" style="text-align:center; font-size: 3em; margin-bottom: 50px;">Notas de Cata</h2>
-        <div class="notes-grid">
+    <section id="shop-sec" class="sec" style="display:none">
+        <div style="text-align:center; margin-bottom:45px;">
+            <span class="badge-presentacion">Café de Especialidad</span>
+            <h2 class="playfair" style="font-size: 3em; margin: 10px 0; color: var(--cl-green-dark);">Elige tu Presentación</h2>
+            <p style="color: var(--cl-subtle); font-size: 1em;">Variedad Castilla cultivada en la vereda El Piñonal, Betulia.</p>
+        </div>
+        
+        <div class="shop-grid">
             <div class="card-3d">
-                <div class="icon-3d">🍫</div>
-                <h4>Chocolate</h4>
-                <p>Notas profundas de cacao artesanal.</p>
+                <span class="badge-presentacion">Ideal para probar</span>
+                <div style="height: 190px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                    <img src="IMG_6351.png" style="max-height:100%; object-fit:contain; filter: drop-shadow(0 12px 20px rgba(27,94,59,0.15)); transition: transform 0.4s;" alt="Café 250g">
+                </div>
+                <h3 class="playfair" style="font-size: 1.5em; margin: 10px 0;">Presentación 250g</h3>
+                <p style="color: var(--cl-subtle); font-size: 0.85em; margin-bottom: 20px;">Perfecto para regalar o disfrutar taza a taza conservando toda su esencia.</p>
+                <div style="font-size: 1.3em; font-weight: 600; color: var(--cl-green-dark); margin-bottom: 20px;">$28.000</div>
+                <button class="btn" onclick="addToCart('Café Piñonal 250g', 28000)">Añadir a la bolsa</button>
             </div>
+
             <div class="card-3d">
-                <div class="icon-3d">🍯</div>
-                <h4>Caramelo</h4>
-                <p>Dulzura natural de panela recién hecha.</p>
-            </div>
-            <div class="card-3d">
-                <div class="icon-3d">🍋</div>
-                <h4>Cítrico</h4>
-                <p>Acidez brillante que refresca el paladar.</p>
+                <span class="badge-presentacion" style="background:#F2E6E8; color:var(--cl-red); border-color:#D8A4AC;">Más popular</span>
+                <div style="height: 190px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                    <img src="IMG_6351.png" style="max-height:100%; object-fit:contain; filter: drop-shadow(0 12px 20px rgba(27,94,59,0.15)); transition: transform 0.4s;" alt="Café 500g">
+                </div>
+                <h3 class="playfair" style="font-size: 1.5em; margin: 10px 0;">Presentación 500g</h3>
+                <p style="color: var(--cl-subtle); font-size: 0.85em; margin-bottom: 20px;">Café especial lavado, excelente rendimiento y notas excepcionales en casa.</p>
+                <div style="font-size: 1.3em; font-weight: 600; color: var(--cl-green-dark); margin-bottom: 20px;">$45.000</div>
+                <button class="btn" onclick="addToCart('Café Piñonal 500g', 45000)">Añadir a la bolsa</button>
             </div>
         </div>
-        <div style="text-align:center; margin-top:50px">
-            <span class="btn" style="background:var(--cl-acc); pointer-events:none">Puntaje SCA: 84.5</span>
+
+        <div class="trust-badges">
+            <div class="trust-item"><i class="fas fa-shield-alt"></i> Pagos Seguros (Nequi / Bancolombia)</div>
+            <div class="trust-item"><i class="fas fa-shipping-fast"></i> Envíos por Coordinadora & Inter Rapidísimo</div>
+            <div class="trust-item"><i class="fas fa-seedling"></i> Tueste y Trilla Frescos</div>
         </div>
     </section>
 
-    <section id="shop-sec" class="sec" style="display:none">
-        <div style="display:flex; justify-content:center">
-            <div class="card-3d" style="max-width: 400px;">
-                <img src="empaque.jpg" style="width:100%; border-radius:10px" alt="Café">
-                <h3 class="playfair">CAFÉ ESPECIAL </h3>
-               
-                <button class="btn" style="margin-top:10px" onclick="addToCart('Honey 500g', 40000)">500g - $40.000</button>
+    <section id="notes-sec" class="sec" style="display:none">
+        <div style="text-align:center; margin-bottom:50px;">
+            <span class="badge-presentacion">Perfil Sensorial</span>
+            <h2 class="playfair" style="font-size: 3em; margin: 10px 0; color: var(--cl-green-dark);">Insignias de Sabor en Cada Taza</h2>
+            <p style="color: var(--cl-subtle); font-size: 1.05em;">Matices excepcionales premiados por la riqueza de nuestra tierra.</p>
+        </div>
+        <div class="gold-badge-grid">
+            <div class="gold-badge-card">
+                <div class="gold-icon-container">🍫</div>
+                <h3 class="playfair" style="font-size: 1.8em; margin-bottom: 10px; color: var(--cl-green-dark);">Chocolate</h3>
+                <p style="font-size: 1em; color: var(--cl-subtle); line-height: 1.6;">Notas profundas y reconfortantes de cacao artesanal que perduran con elegancia.</p>
             </div>
+            <div class="gold-badge-card">
+                <div class="gold-icon-container">🍯</div>
+                <h3 class="playfair" style="font-size: 1.8em; margin-bottom: 10px; color: var(--cl-green-dark);">Caramelo</h3>
+                <p style="font-size: 1em; color: var(--cl-subtle); line-height: 1.6;">Dulzura natural equilibrada que evoca la panela recién hecha en la finca.</p>
+            </div>
+            <div class="gold-badge-card">
+                <div class="gold-icon-container">🍋</div>
+                <h3 class="playfair" style="font-size: 1.8em; margin-bottom: 10px; color: var(--cl-green-dark);">Frutos Amarillos</h3>
+                <p style="font-size: 1em; color: var(--cl-subtle); line-height: 1.6;">Acidez brillante y delicada que aporta frescura y vivacidad en cada sorbo.</p>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:50px">
+            <span class="btn" style="background:var(--cl-green); color:#FFF; font-weight:600; pointer-events:none; padding: 16px 40px; font-size: 0.85em;">Puntaje SCA de Taza: 84.5 (Calidad de Exportación)</span>
         </div>
     </section>
 
     <section id="history-sec" class="sec">
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:center">
-            <img src="WhatsApp Image 2026-03-03 at 12.32.50 PM.png" style="width:100%; border-radius:20px" alt="Finca">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:50px; align-items:center">
+            <div style="border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(27,94,59,0.15); border: 3px solid var(--cl-green);">
+                <img src="WhatsApp Image 2026-08-19 at 2.09.45 PM.jpeg" style="width:100%; display:block; transition: transform 0.6s;" alt="Finca El Mirador" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
             <div>
-                <h2 class="playfair">El Mirador</h2>
-                <p>Nuestra historia nace en la vereda El Piñonal, entre montañas y el esfuerzo de una familia campesina que aprendió a amar la tierra.</p>
+                <span class="badge-presentacion">Cosechado en la Montaña</span>
+                <h2 class="playfair" style="font-size: 2.8em; margin: 10px 0 20px; color: var(--cl-green-dark);">Todo empieza en la Finca el Mirador</h2>
+                <p style="color: var(--cl-subtle); line-height: 1.9; margin-bottom: 30px; font-size: 1.05em;">Nuestra historia nace en la vereda El Piñonal, entre montañas imponentes y el esfuerzo genuino de una familia campesina que aprendió a amar la tierra para llevar lo mejor del campo a tu taza.</p>
                 <button class="btn" onclick="showSection('shop-sec')">Probar el café</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 90px;">
+            <div style="text-align:center; margin-bottom:40px;">
+                <span class="badge-presentacion">Experiencias</span>
+                <h2 class="playfair" style="font-size: 2.5em; color: var(--cl-green-dark);">Lo que dicen nuestros cafeteros</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p style="font-style: italic; color: var(--cl-txt); font-size: 0.95em; margin-bottom: 15px; line-height: 1.7;">"El aroma cuando abres la bolsa es increíble. Se nota que lo tuestan fresco tras el pedido, llegó perfecto a Medellín por Coordinadora."</p>
+                    <span style="font-weight: 600; font-size: 0.85em; color: var(--cl-red);">— Marcela R.</span>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-style: italic; color: var(--cl-txt); font-size: 0.95em; margin-bottom: 15px; line-height: 1.7;">"Un café de especialidad delicioso con notas a chocolate muy limpias. Comprar directo a la finca de Betulia es una experiencia única."</p>
+                    <span style="font-weight: 600; font-size: 0.85em; color: var(--cl-red);">— Camilo A.</span>
+                </div>
             </div>
         </div>
     </section>
 
     <section id="gallery-sec" class="sec" style="display:none">
+        <div style="text-align:center; margin-bottom:45px;">
+            <span class="badge-presentacion">Momentos</span>
+            <h2 class="playfair" style="font-size: 3em; margin: 10px 0; color: var(--cl-green-dark);">La Finca en Imágenes</h2>
+        </div>
         <div class="gallery-grid">
             <div class="gallery-item"><img src="IMG_2472.jpg" alt="1"></div>
             <div class="gallery-item"><img src="IMG_2448.JPG" alt="2"></div>
             <div class="gallery-item"><img src="IMG_1980.JPEG.jpg" alt="3"></div>
             <div class="gallery-item"><img src="WhatsApp Image 2026-03-03 at 12.32.51 PM.png" alt="4"></div>
-            <div class="gallery-item"><img src="IMG_1990.jpg" alt="4"></div>
-            <div class="gallery-item"><img src="IMG_1989.jpg" alt="4"></div>
+            <div class="gallery-item"><img src="IMG_1990.jpg" alt="5"></div>
+            <div class="gallery-item"><img src="IMG_1989.jpg" alt="6"></div>
         </div>
     </section>
 </div>
 
 <footer>
-    <p>© 2026 CAFÉ PIÑONAL | ANTIOQUIA, COLOMBIA</p>
+    <div class="social-footer">
+        <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/573175813074" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>© 2026 CAFÉ PIÑONAL | BETULIA, ANTIOQUIA, COLOMBIA</p>
 </footer>
 
 <script>
@@ -150,11 +305,12 @@
     let cart = [];
 
     function hideWelcomeScreen() {
-        document.getElementById('welcome-screen').style.opacity = '0';
+        const welcome = document.getElementById('welcome-screen');
+        welcome.style.opacity = '0';
+        welcome.style.visibility = 'hidden';
         setTimeout(() => {
-            document.getElementById('welcome-screen').style.display = 'none';
             document.getElementById('main-header').style.display = 'block';
-        }, 800);
+        }, 300);
     }
 
     function showSection(id) {
@@ -167,13 +323,22 @@
     function addToCart(n, p) {
         cart.push({n, p});
         document.getElementById('cart-count').innerText = cart.length;
-        alert("¡Añadido! Haz clic en el carrito para finalizar.");
+        
+        const badge = document.getElementById('cart-container');
+        badge.style.transform = 'translateY(-50%) scale(1.15)';
+        setTimeout(() => badge.style.transform = 'translateY(-50%) scale(1)', 200);
+        
+        alert(`¡Excelente! Has añadido "${n}" a tu bolsa.`);
     }
 
     function toggleCartModal() {
-        if(cart.length === 0) return alert("Tu bolsa está vacía");
+        if(cart.length === 0) {
+            alert("Tu bolsa está vacía. ¡Explora nuestra tienda y añade tu café favorito!");
+            showSection('shop-sec');
+            return;
+        }
         let sub = cart.reduce((a, b) => a + b.p, 0);
-        let msg = `*Pedido Café Piñonal*\n\n` + cart.map(i => `- ${i.n}`).join('\n') + `\n\n*Total:* $${(sub + SHIPPING).toLocaleString()}`;
+        let msg = `*¡Hola, Café Piñonal! Deseo realizar el siguiente pedido:*\n\n` + cart.map(i => `- ${i.n} ($${i.p.toLocaleString()})`).join('\n') + `\n\n*Subtotal:* $${sub.toLocaleString()}\n*Envío:* $${SHIPPING.toLocaleString()}\n*Total a pagar:* $${(sub + SHIPPING).toLocaleString()}\n\n¡Quedo atento(a) para coordinar el pago y el envío! ☕️`;
         window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 </script>
