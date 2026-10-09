@@ -43,14 +43,13 @@
         <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#proceso-artesanal">Origen</a>
         <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#perfil-sensorial">Perfil de Taza</a>
         <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#tienda-fresca">Tienda</a>
-        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#testimonios">Reseñas</a>
       </nav>
       <div class="flex items-center gap-space-sm md:gap-space-md">
         <div class="hidden sm:flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container-high text-on-surface">
           <span class="material-symbols-outlined text-sm text-on-surface-variant">pin_drop</span>
           <span class="font-label-sm text-label-sm">COL (COP $)</span>
         </div>
-        <a class="hidden md:inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low text-primary hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" href="https://wa.me/573000000000" target="_blank">
+        <a class="hidden md:inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low text-primary hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" href="https://wa.me/573215396418" target="_blank">
           <span class="material-symbols-outlined text-base">chat</span>
           <span>Pedir por WhatsApp</span>
         </a>
@@ -99,7 +98,7 @@
               <span>Comprar Café Fresco</span>
               <span class="material-symbols-outlined text-base">arrow_downward</span>
             </a>
-            <a class="inline-flex items-center justify-center gap-space-xs px-space-xl py-space-md rounded-2xl bg-surface-container-high text-primary hover:bg-surface-container-highest transition-all font-label-md text-label-md" href="#proceso-artesanal">
+            <a class="inline-flex items-center justify-center gap-space-xs px-space-xl py-space-md rounded-2xl bg-surface-container-high text-primary hover:bg-surface-container-highest transition-all font-label-md text-label-md" href="#perfil-sensorial">
               <span>Conoce el Origen</span>
               <span class="material-symbols-outlined text-base">spa</span>
             </a>
@@ -141,34 +140,116 @@
       </div>
     </section>
 
-    <!-- 2. CATÁLOGO / TIENDA -->
+    <!-- 2. CATÁLOGO / TIENDA CON SELECCIÓN VISUAL EDUCATIVA -->
     <section class="w-full py-space-3xl px-gutter-mobile md:px-gutter-desktop" id="tienda-fresca">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-space-2xl">
-          <span class="font-label-caps text-label-caps uppercase tracking-widest text-tertiary-container">Selección Especialidad</span>
-          <h2 class="font-headline-lg text-headline-lg text-primary font-serif mt-space-2xs">Nuestras Presentaciones</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
-            Empacado recién tostado con válvula de frescura unidireccional y cierre hermético ziploc.
+        
+        <!-- ENCABEZADO Y GUÍA VISUAL DE MOLIENDA -->
+        <div class="max-w-4xl mx-auto mb-space-2xl text-center">
+          <span class="font-label-caps text-label-caps uppercase tracking-widest text-tertiary-container">Guía de Preparación &amp; Frescura</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary font-serif mt-space-2xs">¿Cómo disfrutas tu café?</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-space-xs max-w-2xl mx-auto">
+            Selecciona la molienda ideal según tu método de cafetera. Cada paquete se tuesta fresco y se muele al instante de tu pedido.
           </p>
-          <!-- Selector de Molienda -->
-          <div class="mt-space-lg p-space-xs bg-surface-container-high rounded-full inline-flex flex-wrap items-center justify-center gap-1 shadow-inner">
-            <button class="grind-btn active px-space-md py-space-2xs rounded-full font-label-sm text-label-sm transition-all bg-primary text-on-primary" data-grind="Grano Entero" type="button">
-              Grano Entero
+
+          <!-- Tarjetas Visuales e Interactivas de Molienda -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-sm mt-space-xl">
+            
+            <!-- Grano Entero -->
+            <button class="grind-card active group text-left p-space-md rounded-2xl border-2 transition-all duration-200 bg-surface border-primary shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between" data-grind="Grano Entero" data-desc="Conserva los aceites esenciales por semanas. Muele únicamente los gramos que vas a tomar." data-method="Molino manual o eléctrico" type="button">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-space-xs group-hover:scale-105 transition-transform">
+                  <span class="material-symbols-outlined text-2xl">grain</span>
+                </div>
+                <div class="font-title-md text-title-md text-primary font-semibold">Grano Entero</div>
+                <div class="font-label-sm text-label-sm text-tertiary font-bold mt-0.5">Máxima frescura</div>
+              </div>
+              <div class="mt-space-sm pt-space-xs border-t border-surface-container-high text-left">
+                <span class="font-body-sm text-body-sm text-on-surface-variant text-xs">Ideal si tienes molino en casa</span>
+              </div>
             </button>
-            <button class="grind-btn px-space-md py-space-2xs rounded-full font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-primary" data-grind="Molienda Media (Filtro / V60)" type="button">
-              Media (Filtro / V60)
+
+            <!-- Media -->
+            <button class="grind-card group text-left p-space-md rounded-2xl border-2 transition-all duration-200 bg-surface border-outline-variant/40 hover:border-primary/60 shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between" data-grind="Molienda Media (Filtro / V60 / Goteo)" data-desc="Textura similar a sal marina fina. Extracción balanceada de dulzor y acidez cítrica brillante." data-method="V60, Chemex, Cafetera de goteo o Filtro tradicional de tela" type="button">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-space-xs group-hover:scale-105 transition-transform">
+                  <span class="material-symbols-outlined text-2xl">filter_alt</span>
+                </div>
+                <div class="font-title-md text-title-md text-primary font-semibold">Media (Filtro)</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant font-bold mt-0.5">Filtro o Goteo</div>
+              </div>
+              <div class="mt-space-sm pt-space-xs border-t border-surface-container-high text-left">
+                <span class="font-body-sm text-body-sm text-on-surface-variant text-xs">V60, Chemex y cafetera clásica</span>
+              </div>
             </button>
-            <button class="grind-btn px-space-md py-space-2xs rounded-full font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-primary" data-grind="Molienda Fina (Moka / Espresso)" type="button">
-              Fina (Moka / Espresso)
+
+            <!-- Fina -->
+            <button class="grind-card group text-left p-space-md rounded-2xl border-2 transition-all duration-200 bg-surface border-outline-variant/40 hover:border-primary/60 shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between" data-grind="Molienda Fina (Moka / Greca / Espresso)" data-desc="Textura de harina fina. Mayor contacto con el agua para tazas concentradas con mucho cuerpo." data-method="Greca / Moka italiana o Máquina de Espresso" type="button">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-space-xs group-hover:scale-105 transition-transform">
+                  <span class="material-symbols-outlined text-2xl">coffee_maker</span>
+                </div>
+                <div class="font-title-md text-title-md text-primary font-semibold">Fina (Espresso)</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant font-bold mt-0.5">Greca / Espresso</div>
+              </div>
+              <div class="mt-space-sm pt-space-xs border-t border-surface-container-high text-left">
+                <span class="font-body-sm text-body-sm text-on-surface-variant text-xs">Café intenso y aromático</span>
+              </div>
             </button>
-            <button class="grind-btn px-space-md py-space-2xs rounded-full font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-primary" data-grind="Molienda Gruesa (Prensa Francesa)" type="button">
-              Gruesa (Prensa Francesa)
+
+            <!-- Gruesa -->
+            <button class="grind-card group text-left p-space-md rounded-2xl border-2 transition-all duration-200 bg-surface border-outline-variant/40 hover:border-primary/60 shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between" data-grind="Molienda Gruesa (Prensa Francesa / Cold Brew)" data-desc="Grano partido grueso como sal marina gruesa. Evita posos amargos en filtrados por inmersión." data-method="Prensa Francesa o Infusión en frío (Cold Brew)" type="button">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-space-xs group-hover:scale-105 transition-transform">
+                  <span class="material-symbols-outlined text-2xl">hourglass_bottom</span>
+                </div>
+                <div class="font-title-md text-title-md text-primary font-semibold">Gruesa (Inmersión)</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant font-bold mt-0.5">Prensa / Cold Brew</div>
+              </div>
+              <div class="mt-space-sm pt-space-xs border-t border-surface-container-high text-left">
+                <span class="font-body-sm text-body-sm text-on-surface-variant text-xs">Extracciones limpias y sedosas</span>
+              </div>
             </button>
+
           </div>
+
+          <!-- Banner Informativo Dinámico de la Opción Seleccionada -->
+          <div class="mt-space-md p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-center justify-between text-left gap-space-sm transition-all duration-300">
+            <div class="flex items-center gap-space-sm">
+              <span class="material-symbols-outlined text-primary text-2xl">info</span>
+              <div>
+                <span class="font-label-caps text-label-caps uppercase text-tertiary-container">Molienda seleccionada:</span>
+                <p id="grind-selected-name" class="font-title-md text-title-md text-primary font-semibold">Grano Entero</p>
+                <p id="grind-selected-desc" class="font-body-sm text-body-sm text-on-surface-variant">Conserva los aceites esenciales por semanas. Muele únicamente los gramos que vas a tomar.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-xl bg-surface text-primary font-label-sm text-label-sm shadow-sm whitespace-nowrap">
+              <span class="material-symbols-outlined text-base">bolt</span>
+              <span id="grind-selected-method">Molino manual o eléctrico</span>
+            </div>
+          </div>
+
+          <!-- Sellos de Conservación del Empaque -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm mt-space-md text-left">
+            <div class="flex items-center gap-space-xs p-space-xs rounded-xl bg-surface">
+              <span class="material-symbols-outlined text-primary text-xl">air</span>
+              <span class="font-body-sm text-body-sm text-on-surface">Válvula unidireccional de desgasificación</span>
+            </div>
+            <div class="flex items-center gap-space-xs p-space-xs rounded-xl bg-surface">
+              <span class="material-symbols-outlined text-primary text-xl">lock_open</span>
+              <span class="font-body-sm text-body-sm text-on-surface">Cierre ziploc resellable hermético</span>
+            </div>
+            <div class="flex items-center gap-space-xs p-space-xs rounded-xl bg-surface">
+              <span class="material-symbols-outlined text-primary text-xl">shield</span>
+              <span class="font-body-sm text-body-sm text-on-surface">Bolsa trilaminada con barrera UV y oxígeno</span>
+            </div>
+          </div>
+
         </div>
 
         <!-- Grid de Productos -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-xl items-stretch">
+          
           <!-- CARD 1: 250g -->
           <div class="rounded-3xl bg-surface-container-low p-space-lg flex flex-col justify-between shadow-sm hover:shadow-lg transition-all relative">
             <div class="absolute top-6 left-6 z-10">
@@ -195,7 +276,7 @@
                 <span class="font-label-sm text-label-sm text-on-surface-variant">Unidades:</span>
                 <div class="flex items-center gap-space-xs">
                   <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold hover:bg-surface-container-high transition-colors" onclick="adjustQty('qty-250', -1)" type="button">-</button>
-                  <input class="w-12 text-center font-title-md text-title-md bg-transparent focus:outline-none" id="qty-250" max="20" min="1" readonly="" type="number" value="1"/>
+                  <input class="w-12 text-center font-title-md text-title-md bg-transparent focus:outline-none" id="qty-250" max="20" min="0" readonly="" type="number" value="0"/>
                   <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold hover:bg-surface-container-high transition-colors" onclick="adjustQty('qty-250', 1)" type="button">+</button>
                 </div>
               </div>
@@ -232,7 +313,7 @@
                 <span class="font-label-sm text-label-sm text-on-surface-variant">Unidades:</span>
                 <div class="flex items-center gap-space-xs">
                   <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold hover:bg-surface-container-high transition-colors" onclick="adjustQty('qty-500', -1)" type="button">-</button>
-                  <input class="w-12 text-center font-title-md text-title-md bg-transparent focus:outline-none" id="qty-500" max="20" min="1" readonly="" type="number" value="1"/>
+                  <input class="w-12 text-center font-title-md text-title-md bg-transparent focus:outline-none" id="qty-500" max="20" min="0" readonly="" type="number" value="0"/>
                   <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold hover:bg-surface-container-high transition-colors" onclick="adjustQty('qty-500', 1)" type="button">+</button>
                 </div>
               </div>
@@ -269,7 +350,7 @@
                 <span class="font-label-sm text-label-sm text-on-surface-variant">Unidades:</span>
                 <div class="flex items-center gap-space-xs">
                   <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold hover:bg-surface-container-high transition-colors" onclick="adjustQty('qty-duo', -1)" type="button">-</button>
-                  <input class="w-12 text-center font-title-md text-title-md bg-transparent focus:outline-none" id="qty-duo" max="20" min="1" readonly="" type="number" value="1"/>
+                  <input class="w-12 text-center font-title-md text-title-md bg-transparent focus:outline-none" id="qty-duo" max="20" min="0" readonly="" type="number" value="0"/>
                   <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold hover:bg-surface-container-high transition-colors" onclick="adjustQty('qty-duo', 1)" type="button">+</button>
                 </div>
               </div>
@@ -301,7 +382,7 @@
               <div class="mt-space-md p-space-sm rounded-xl bg-surface-container-high flex items-center gap-space-sm text-on-surface">
                 <span class="material-symbols-outlined text-base text-primary">local_shipping</span>
                 <span class="font-body-sm text-body-sm" id="shipping-msg">
-                  Envíos asegurados a toda Colombia con transportadora y número de guía.
+                  Agrega productos a tu bolsa para liquidar el pedido.
                 </span>
               </div>
             </div>
@@ -317,7 +398,7 @@
                   </div>
                   <div class="flex justify-between items-center">
                     <span>Envío Nacional Asegurado:</span>
-                    <span class="font-title-md text-title-md text-on-surface" id="shipping-val">$15.000 COP</span>
+                    <span class="font-title-md text-title-md text-on-surface" id="shipping-val">$0 COP</span>
                   </div>
                   <div class="flex justify-between">
                     <span>Molienda activa para próximos ítems:</span>
@@ -333,7 +414,7 @@
                 </p>
               </div>
               <div class="mt-space-lg pt-space-md space-y-space-xs">
-                <button class="w-full py-space-md px-space-lg rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-all flex items-center justify-center gap-space-xs shadow-md disabled:opacity-50 disabled:cursor-not-allowed" id="whatsapp-order-btn" onclick="sendWhatsAppOrder()" type="button">
+                <button class="w-full py-space-md px-space-lg rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-all flex items-center justify-center gap-space-xs shadow-md disabled:opacity-50 disabled:cursor-not-allowed" id="whatsapp-order-btn" onclick="sendWhatsAppOrder()" type="button" disabled>
                   <span class="material-symbols-outlined text-xl">chat</span>
                   <span>Completar Pedido por WhatsApp</span>
                 </button>
@@ -430,43 +511,61 @@
 
 <script>
   let selectedGrind = 'Grano Entero';
-  // Tarifa fija de transporte nacional
   const SHIPPING_FLAT_RATE = 15000;
 
-  // Carrito inicial
-  let cart = [
-    { name: 'Café Piñonal 500g', price: 45000, grind: 'Grano Entero', qty: 1 },
-    { name: 'Café Piñonal 250g', price: 28000, grind: 'Grano Entero', qty: 1 }
-  ];
+  // Carrito inicia en 0 ítems
+  let cart = [];
 
-  // Control de selección de molienda
-  const grindButtons = document.querySelectorAll('.grind-btn');
-  grindButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      grindButtons.forEach(b => {
-        b.classList.remove('bg-primary', 'text-on-primary', 'active');
-        b.classList.add('text-on-surface-variant');
+  // Control interactivo de las tarjetas de molienda
+  const grindCards = document.querySelectorAll('.grind-card');
+  grindCards.forEach(card => {
+    card.addEventListener('click', () => {
+      grindCards.forEach(c => {
+        c.classList.remove('active', 'border-primary', 'bg-surface');
+        c.classList.add('border-outline-variant/40');
       });
-      btn.classList.remove('text-on-surface-variant');
-      btn.classList.add('bg-primary', 'text-on-primary', 'active');
-      selectedGrind = btn.getAttribute('data-grind');
+      card.classList.remove('border-outline-variant/40');
+      card.classList.add('active', 'border-primary', 'bg-surface');
+
+      selectedGrind = card.getAttribute('data-grind');
+      const desc = card.getAttribute('data-desc');
+      const method = card.getAttribute('data-method');
+
+      // Actualizar vista dinámica explicativa
+      document.getElementById('grind-selected-name').innerText = selectedGrind;
+      document.getElementById('grind-selected-desc').innerText = desc;
+      document.getElementById('grind-selected-method').innerText = method;
       document.getElementById('current-grind-summary').innerText = selectedGrind;
     });
   });
 
-  // Ajustar número en los inputs de los productos
+  // Ajustar número en los inputs de los productos (mínimo 0)
   function adjustQty(inputId, delta) {
     const el = document.getElementById(inputId);
     let val = parseInt(el.value, 10) + delta;
-    if (val < 1) val = 1;
+    if (val < 0) val = 0;
     if (val > 20) val = 20;
     el.value = val;
   }
 
-  // Añadir al carrito unificando producto + molienda
+  // Añadir al carrito
   function addToCart(productName, unitPrice, qtyInputId) {
     const qtyInput = document.getElementById(qtyInputId);
-    const qtyToAdd = parseInt(qtyInput.value, 10) || 1;
+    const qtyToAdd = parseInt(qtyInput.value, 10) || 0;
+
+    // Validación si está en 0
+    if (qtyToAdd === 0) {
+      const alertNotif = document.createElement('div');
+      alertNotif.className = 'fixed bottom-24 right-6 z-50 bg-error text-on-error px-space-md py-space-sm rounded-2xl shadow-xl flex items-center gap-space-xs transition-all duration-300';
+      alertNotif.innerHTML = `<span class="material-symbols-outlined text-base">info</span><span class="font-label-md text-label-md">Indica al menos 1 unidad con el botón (+)</span>`;
+      document.body.appendChild(alertNotif);
+      setTimeout(() => {
+        alertNotif.style.opacity = '0';
+        alertNotif.style.transform = 'translateY(10px)';
+        setTimeout(() => alertNotif.remove(), 300);
+      }, 2400);
+      return;
+    }
 
     const existingItem = cart.find(item => item.name === productName && item.grind === selectedGrind);
 
@@ -483,7 +582,7 @@
 
     renderCart();
 
-    // Notificación flotante de confirmación
+    // Notificación de éxito
     const notif = document.createElement('div');
     notif.className = 'fixed bottom-24 right-6 z-50 bg-primary text-on-primary px-space-md py-space-sm rounded-2xl shadow-xl flex items-center gap-space-xs transition-all duration-300';
     notif.innerHTML = `<span class="material-symbols-outlined text-base">check_circle</span><span class="font-label-md text-label-md">Agregado (${qtyToAdd}x): ${productName}</span>`;
@@ -494,8 +593,8 @@
       setTimeout(() => notif.remove(), 300);
     }, 2200);
 
-    // Resetear selector a 1
-    qtyInput.value = 1;
+    // Reinicia el contador a 0 tras agregar
+    qtyInput.value = 0;
   }
 
   // Modificar cantidad desde dentro del carrito
@@ -513,7 +612,7 @@
     renderCart();
   }
 
-  // Renderizar y recalcular totales sin envío gratis
+  // Renderizar y recalcular totales
   function renderCart() {
     const list = document.getElementById('cart-items-list');
     list.innerHTML = '';
@@ -562,7 +661,6 @@
       });
     }
 
-    // El envío es fijo si hay productos, o 0 si el carrito está vacío
     const shipping = subtotal > 0 ? SHIPPING_FLAT_RATE : 0;
     const total = subtotal + shipping;
 
@@ -580,11 +678,10 @@
       shippingMsg.innerHTML = `Envíos asegurados a toda Colombia con transportadora nacional y número de guía.`;
     }
 
-    // Deshabilitar botón si está vacío
-    document.getElementById('whatsapp-order-btn').disabled = cart.length === 0;
+    document.getElementById('whatsapp-order-btn').disabled = (cart.length === 0);
   }
 
-  // Envío a WhatsApp con el valor de envío fijo detallado
+  // Envío a WhatsApp
   function sendWhatsAppOrder() {
     if (cart.length === 0) return;
 
@@ -605,10 +702,10 @@
       `*TOTAL A PAGAR:* $${total.toLocaleString('es-CO')} COP%0A%0A` +
       `Por favor indíquenme los medios de pago para coordinar el despacho y facilitar mis datos de entrega.`;
 
-    window.open(`https://wa.me/573000000000?text=${message}`, '_blank');
+    window.open(`https://wa.me/573215396418?text=${message}`, '_blank');
   }
 
-  // Inicialización al cargar
+  // Inicialización al cargar la página
   document.addEventListener('DOMContentLoaded', () => {
     renderCart();
   });
